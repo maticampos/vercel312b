@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 
 export default function Productos() {
   const { productos, cargando, error } = useProducts();
-  const { agregarAlCarrito, formatearNumeroArgentino } = useCartContext(); // Importa la función
+  const { agregarAlCarrito, formatearNumeroArgentino } = useCartContext(); 
   const { esAdmin } = useAuthContext();
   const navigate = useNavigate();
 
@@ -23,8 +23,7 @@ export default function Productos() {
   };
 
   const productosFiltrados = productos.filter((producto) =>
-    producto.nombre.toLowerCase().includes(busqueda.toLowerCase()) || 
-    (producto.categoria && producto.categoria.toLowerCase().includes(busqueda.toLowerCase()))
+    producto.nombre.toLowerCase().includes(busqueda.toLowerCase()) || (producto.categoria && producto.categoria.toLowerCase().includes(busqueda.toLowerCase()))
   );
 
   const indiceUltimoProducto = paginaActual * productosPorPagina;
@@ -32,47 +31,11 @@ export default function Productos() {
   const productosActuales = productosFiltrados.slice(indicePrimerProducto, indiceUltimoProducto);
  
   const totalPaginas = Math.ceil(productosFiltrados.length / productosPorPagina);
-  const cambiarPagina = (numeroPagina) => setPaginaActual(numeroPagina);
 
   const manejarBusqueda = (e) => {
     setBusqueda(e.target.value);
     setPaginaActual(1);
   };
-
-  // SEO nativo específico para la página Productos
-  useEffect(() => {
-    document.title = "Productos | Tienda de Juegos de Mesa";
-
-    const updateMetaTag = (name, content, attribute = 'name') => {
-      let meta = document.querySelector(`meta[${attribute}="${name}"]`);
-      if (!meta) {
-        meta = document.createElement('meta');
-        meta.setAttribute(attribute, name);
-        document.head.appendChild(meta);
-      }
-      meta.content = content;
-    };
-
-    updateMetaTag('description', 'Página de productos: catálogo de juegos de mesa históricos, clásicos y modernos. Encuentra y compra tus juegos favoritos en línea.');
-    updateMetaTag('keywords', 'juegos de mesa, comprar juegos de mesa, juegos históricos, juegos clásicos, juegos modernos, tienda de juegos');
-    updateMetaTag('robots', 'index, follow');
-
-    // Open Graph
-    updateMetaTag('og:title', 'Productos - Tienda de Juegos de Mesa', 'property');
-    updateMetaTag('og:description', 'Explora nuestro catálogo de juegos de mesa. Encuentra títulos clásicos, modernos y educativos.', 'property');
-    updateMetaTag('og:type', 'website', 'property');
-    updateMetaTag('og:image', window.location.origin + '/logo.jpg', 'property');
-    updateMetaTag('og:url', window.location.origin + '/productos', 'property');
-
-    // Canonical
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = window.location.origin + '/productos';
-  }, []);
 
   if (cargando) return <p>Cargando productos...</p>;
   if (error) return <p>{error}</p>;
@@ -176,8 +139,8 @@ export default function Productos() {
             {Array.from({ length: totalPaginas }, (_, index) => (
               <button
                 key={index + 1}
-                className={`btn mx-1 ${paginaActual === index + 1 ? "btn-primary" : "btn-outline-primary"}`}
-                onClick={() => cambiarPagina(index + 1)}
+                className={`btn mx-1 ${paginaActual === index + 1 ? "btn-success" : "btn-outline-primary"}`}
+                onClick={() => setPaginaActual(index + 1)}
               >
                 {index + 1}
               </button>

@@ -4,6 +4,7 @@ import Navbar from '../pages/Navbar';
 import Footer from '../pages/Footer';
 
 function Layout({ children }) {
+  
   // SEO NATIVO con useEffect
   useEffect(() => {
     document.title = "Tienda de Juegos de Mesa | Juegos Históricos, Clásicos y Modernos";
@@ -52,15 +53,15 @@ function Layout({ children }) {
 
   return (
     <LayoutContainer>
-      <Header role="banner">
+      <Header>
         <Navbar />
       </Header>
       
-      <Main role="main">
+      <Main>
         {children}
       </Main>
       
-      <FooterWrapper role="contentinfo">
+      <FooterWrapper>
         <Footer />
       </FooterWrapper>
     </LayoutContainer>
